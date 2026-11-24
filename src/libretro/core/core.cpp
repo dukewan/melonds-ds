@@ -1121,6 +1121,14 @@ bool MelonDsDs::CoreState::Unserialize(std::span<const std::byte> data) noexcept
     // drop the buffered activity so the new timeline starts quiet.
     _inputState.StopRumble();
 
+    // (游典) A savestate holds the clock it was saved with. In Real or Relative time mode the console's
+    // clock is set again from the device's (plus the offset), as a real DS's keeps running while it's off:
+    // a game resumed from its state four hours on had its clock four hours behind (QQ群: 黑2 / 月亮黑2
+    // 「模拟器时间比实际慢约4小时」; 3 min 38 s behind after a 3-minute break on the AYN Thor, 11-23).
+    // Absolute keeps the state's; Sync sets it every frame anyway.
+    if (Config.StartTimeMode() == StartTimeMode::Real || Config.StartTimeMode() == StartTimeMode::Relative)
+        SetConsoleTime(*Console);
+
     return true;
 }
 
