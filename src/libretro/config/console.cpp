@@ -418,6 +418,17 @@ static MelonDsDs::NDSArgs MelonDsDs::GetNdsArgs(
         const NDSHeader &header = ndsargs.ndsCart->GetHeader();
 
         bool romDecrypted = (*(uint32_t*)&romdata[header.ARM9ROMOffset] == 0xE7FFDEFF && *(uint32_t*)&romdata[header.ARM9ROMOffset + 0x10] != 0xE7FFDEFF);
+        if (!romDecrypted && header.ARM9ROMOffset >= 0x4000 && header.ARM9ROMOffset < 0x8000) {
+            // 游典: a dump whose secure area is blanked (all 0xE7FFDEFF, as melonDS itself leaves one it can't
+            // decrypt) has nothing left to decrypt: direct boot runs it with the built-in BIOS (勇者斗恶龙5, YV5J)
+            romDecrypted = true;
+            for (uint32_t i = 0; i < 0x800; i += 4) {
+                if (*(const uint32_t*)&romdata[header.ARM9ROMOffset + i] != 0xE7FFDEFF) {
+                    romDecrypted = false;
+                    break;
+                }
+            }
+        }
         if (!header.IsHomebrew() && !romDecrypted && !(bios7Loaded && bios9Loaded)) {
             // If this is an encrypted retail ROM but we aren't using the native BIOS...
             throw encrypted_rom_exception();
