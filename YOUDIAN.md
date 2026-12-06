@@ -26,4 +26,10 @@ cmake -S . -B build-gles -G Ninja \
 cmake --build build-gles
 ```
 
+游典's builds are made against dukewan/melonDS youdian-gles at the commit below (the App names a build by this
+repository's commit, so a melonDS change gets a line here):
+
+- melonDS 74b07dba (2026-12-06): GL 3D on Android without seams, swirled textures or lines at quads' edges; with
+  22fcaa16 (capture flags zeroed: a hang in retro_load_game).
+
 Licensed GPL-3.0, as melonDS and melonDS DS are.
