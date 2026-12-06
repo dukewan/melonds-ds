@@ -69,6 +69,12 @@ void MelonDsDs::SoftwareRenderState::Render(
 ) noexcept {
     ZoneScopedN(TracyFunction);
 
+    if (nds.GPU.LastFrameSkipped && !screenLayout.Dirty()) {
+        // Not drawn (see CoreState::Run): the frontend keeps showing the last picture.
+        retro::video_refresh(nullptr, buffer.Width(), buffer.Height(), buffer.Stride());
+        return;
+    }
+
     PrepareBuffers(config, screenLayout);
 
     // The renderer owns these buffers, so don't hold onto them past this frame.

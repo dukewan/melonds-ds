@@ -254,6 +254,11 @@ void MelonDsDs::CoreState::Run() noexcept {
             // NDS::RunFrame renders the Nintendo DS state to a framebuffer,
             // which is then drawn to the screen by _renderState.Render
             {
+                // A frame the frontend won't show (GET_AUDIO_VIDEO_ENABLE without its video bit: 游典's
+                // player when the game runs behind) isn't drawn by the software renderer; the last
+                // picture stays. Frames with display capture are drawn anyway (see GPU::SkipDraw).
+                int av = 3;
+                nds.GPU.SkipNextFrame = retro::environment(RETRO_ENVIRONMENT_GET_AUDIO_VIDEO_ENABLE, &av) && !(av & 1);
                 ZoneScopedN("NDS::RunFrame");
                 nds.RunFrame();
             }
