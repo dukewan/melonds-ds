@@ -286,6 +286,12 @@ if (WIN32 AND MINGW)
     target_link_options(melondsds_libretro PUBLIC -static-libgcc -static-libstdc++ -static)
 endif()
 
+if (ANDROID)
+    # 游典: the core's calls to its own functions bound inside it, not through the PLT (@plt was 4 % of an RK3568's
+    # frame in 心金, 12-06). Nothing outside calls into it but the libretro entry points.
+    target_link_options(melondsds_libretro PRIVATE -Wl,-Bsymbolic)
+endif()
+
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID MATCHES "(.+)?Clang")
     target_compile_options(melondsds_libretro PUBLIC -Werror=return-type)
     # For some reason, C++ allows functions to not return values in all code paths.
