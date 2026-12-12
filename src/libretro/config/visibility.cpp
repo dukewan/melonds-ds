@@ -60,6 +60,7 @@ bool MelonDsDs::CoreOptionVisibility::Update() noexcept {
     }
     if (!VisibilityInitialized || ShowLegacyOpenGlOptions != oldShowLegacyOpenGlOptions) {
         set_option_visible(video::OPENGL_BETTER_POLYGONS, ShowLegacyOpenGlOptions);
+        set_option_visible(video::WIDE_VIEW, ShowLegacyOpenGlOptions);
         updated = true;
     }
 #ifdef HAVE_COMPUTE_RENDERER

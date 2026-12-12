@@ -182,6 +182,12 @@ namespace MelonDsDs::config {
         static constexpr const char *const OPENGL_RESOLUTION = "melonds_opengl_resolution";
         static constexpr const char *const RENDER_MODE = "melonds_render_mode";
         static constexpr const char *const THREADED_RENDERER = "melonds_threaded_renderer";
+        static constexpr const char *const WIDE_VIEW = "melonds_wide_view";
+
+        /// The 3D view's width in DS pixels for a WIDE_VIEW value: 192 high at that shape, even. 0: not one of them.
+        constexpr int WideViewWidth(std::string_view value) noexcept {
+            return value == "disabled" ? 256 : value == "16:10" ? 308 : value == "16:9" ? 342 : value == "21:9" ? 448 : 0;
+        }
     }
 
     namespace values {

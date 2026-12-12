@@ -209,7 +209,9 @@ mat3 MelonDsDs::ScreenLayoutData::GetBottomScreenMatrix(unsigned scale) const no
         case ScreenLayout::UpsideDown:
             return SouthwestMatrix(scale, screenGap);
         case ScreenLayout::TopBottom:
-            return SouthwestScaledMatrix(scale, screenGap, secondaryScreenScaleFactor);
+            // (in the middle under a wider top screen)
+            return glm::translate(mat3(1), vec2(WideTopScreen() ? scale * (viewWidth - NDS_SCREEN_WIDTH) / 2 : 0, 0))
+                * SouthwestScaledMatrix(scale, screenGap, secondaryScreenScaleFactor);
         case ScreenLayout::BottomTop:
         case ScreenLayout::BottomOnly:
         case ScreenLayout::RightLeft:
@@ -255,6 +257,9 @@ void MelonDsDs::ScreenLayoutData::Apply(const CoreConfig& config, const RenderSt
 #else
     SetScale(1);
 #endif
+    unsigned width = renderState.GetRenderMode() == RenderMode::OpenGl ? config.ViewWidth() : NDS_SCREEN_WIDTH;
+    if (width != viewWidth) _dirty = true;
+    viewWidth = width;
     SetLayouts(config.ScreenLayouts());
     HybridSmallScreenLayout(config.SmallScreenLayout());
     ScreenGap(config.ScreenGap());
@@ -283,11 +288,13 @@ void MelonDsDs::ScreenLayoutData::Update() noexcept {
     hybridScreenMatrixInverse = inverse(hybridScreenMatrix);
     bottomScreenMatrixInverse = inverse(bottomScreenMatrix);
 
+    const float topWidth = WideTopScreen() ? viewWidth : NDS_SCREEN_WIDTH;
+
     // Transform the base screen points
     transformedScreenPoints = {
         topScreenMatrix * vec3(baseScreenPoints[0], 1),
-        topScreenMatrix * vec3(baseScreenPoints[1], 1),
-        topScreenMatrix * vec3(baseScreenPoints[2], 1),
+        topScreenMatrix * vec3(topWidth, 0, 1),
+        topScreenMatrix * vec3(topWidth, NDS_SCREEN_HEIGHT, 1),
         topScreenMatrix * vec3(baseScreenPoints[3], 1),
         bottomScreenMatrix * vec3(baseScreenPoints[0], 1),
         bottomScreenMatrix * vec3(baseScreenPoints[1], 1),

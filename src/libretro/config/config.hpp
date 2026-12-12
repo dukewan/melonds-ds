@@ -364,6 +364,10 @@ namespace MelonDsDs {
         [[nodiscard]] bool BetterPolygonSplitting() const noexcept { return _betterPolygonSplitting; }
         void SetBetterPolygonSplitting(bool betterPolygonSplitting) noexcept { _betterPolygonSplitting = betterPolygonSplitting; }
 
+        /// The 3D view's width in DS pixels: 256, the DS's own, unless widened.
+        [[nodiscard]] int ViewWidth() const noexcept { return _viewWidth; }
+        void SetViewWidth(int viewWidth) noexcept { _viewWidth = viewWidth; }
+
 #ifdef HAVE_COMPUTE_RENDERER
         [[nodiscard]] bool HiresCoordinates() const noexcept { return _hiresCoordinates; }
         void SetHiresCoordinates(bool hiresCoordinates) noexcept { _hiresCoordinates = hiresCoordinates; }
@@ -535,6 +539,7 @@ namespace MelonDsDs {
         mutable std::unordered_map<std::string, uint32_t> _dsiNandRegionCache;
         int _scaleFactor = 1;
         bool _betterPolygonSplitting = false;
+        int _viewWidth = 256;
         bool _hiresCoordinates = true;
         RenderMode _configuredRenderer;
         bool _threadedSoftRenderer = false;

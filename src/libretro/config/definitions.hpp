@@ -126,6 +126,7 @@ namespace MelonDsDs::config::definitions {
         RenderMode,
         OpenGlScaleFactor,
         OpenGlBetterPolygons,
+        WideView,
 #   ifdef HAVE_COMPUTE_RENDERER
         ComputeHiresCoordinates,
 #   endif

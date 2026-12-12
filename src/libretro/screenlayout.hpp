@@ -224,6 +224,13 @@ namespace MelonDsDs {
             secondaryScreenScale = _scale;
         }
 
+        /// The width of melonDS's output for each screen in DS pixels: wider than 256 with the 3D on both sides.
+        unsigned ViewWidth() const noexcept { return viewWidth; }
+        /// Whether this layout shows the whole of it on the top screen.
+        bool WideTopScreen() const noexcept {
+            return viewWidth != NDS_SCREEN_WIDTH && (Layout() == ScreenLayout::TopBottom || Layout() == ScreenLayout::TopOnly);
+        }
+
         unsigned Scale() const noexcept { return resolutionScale; }
         void SetScale(unsigned _scale) noexcept {
             if (_scale != resolutionScale) _dirty = true;
@@ -286,6 +293,7 @@ namespace MelonDsDs {
         glm::mat3 hybridScreenMatrixInverse;
         glm::mat3 pointerMatrix;
 
+        unsigned viewWidth = NDS_SCREEN_WIDTH;
         unsigned screenGap;
         unsigned secondaryScreenScale;
         float secondaryScreenScaleFactor;

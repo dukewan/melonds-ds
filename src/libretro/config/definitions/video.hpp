@@ -93,6 +93,25 @@ namespace MelonDsDs::config::definitions {
         MelonDsDs::config::values::ENABLED
     };
 
+    constexpr retro_core_option_v2_definition WideView {
+        config::video::WIDE_VIEW,
+        "Wide 3D View (Top Screen)",
+        nullptr,
+        "Shows more of a game's 3D at the left and right of the top screen; 2D stays in the middle. "
+        "The game doesn't expect it: things can appear late or flicker at the sides. "
+        "Top/Bottom and Top Only layouts. OpenGL (Classic) renderer only.",
+        nullptr,
+        config::video::CATEGORY,
+        {
+            {MelonDsDs::config::values::DISABLED, nullptr},
+            {"16:10", nullptr},
+            {"16:9", nullptr},
+            {"21:9", nullptr},
+            {nullptr, nullptr},
+        },
+        MelonDsDs::config::values::DISABLED
+    };
+
 #ifdef HAVE_COMPUTE_RENDERER
     constexpr retro_core_option_v2_definition ComputeHiresCoordinates {
         config::video::COMPUTE_HIRES_COORDINATES,
@@ -139,6 +158,7 @@ namespace MelonDsDs::config::definitions {
         RenderMode,
         OpenGlScaleFactor,
         OpenGlBetterPolygons,
+        WideView,
 #ifdef HAVE_COMPUTE_RENDERER
         ComputeHiresCoordinates,
 #endif

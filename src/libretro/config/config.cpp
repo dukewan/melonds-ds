@@ -907,6 +907,11 @@ static void MelonDsDs::config::ParseVideoOptions(CoreConfig& config) noexcept {
         config.SetBetterPolygonSplitting(false);
     }
 
+    {
+        const int width = WideViewWidth(get_variable(WIDE_VIEW));
+        config.SetViewWidth(width ? width : 256);
+    }
+
 #ifdef HAVE_COMPUTE_RENDERER
     if (optional<bool> value = ParseBoolean(get_variable(COMPUTE_HIRES_COORDINATES))) {
         config.SetHiresCoordinates(*value);

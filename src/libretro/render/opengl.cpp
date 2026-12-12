@@ -343,6 +343,7 @@ void MelonDsDs::OpenGLRenderState::ContextReset(melonDS::NDS& nds, const CoreCon
         ApplyRendererSettings(nds, config);
         _appliedScaleFactor = config.ScaleFactor();
         _appliedBetterPolygons = config.BetterPolygonSplitting();
+        _appliedViewWidth = config.ViewWidth();
         _appliedHiresCoordinates = config.HiresCoordinates();
         retro::debug("Installed {} renderer and applied its settings", _mode);
 
@@ -529,6 +530,7 @@ void MelonDsDs::OpenGLRenderState::Render(
 
     if (
         _appliedBetterPolygons != config.BetterPolygonSplitting()
+        || _appliedViewWidth != config.ViewWidth()
         || _appliedScaleFactor != config.ScaleFactor()
         || _appliedHiresCoordinates != config.HiresCoordinates()
     ) {
@@ -630,6 +632,7 @@ void MelonDsDs::OpenGLRenderState::ContextDestroyed() {
     _contextVersion = {0, 0};
     _appliedScaleFactor = 0;
     _appliedBetterPolygons = false;
+    _appliedViewWidth = 0;
     _appliedHiresCoordinates = false;
     screen_vertices = {};
     vertexCount = 0;
@@ -837,6 +840,7 @@ void MelonDsDs::OpenGLRenderState::InitFrameState(melonDS::NDS& nds, const CoreC
     if (
         _appliedScaleFactor != config.ScaleFactor()
         || _appliedBetterPolygons != config.BetterPolygonSplitting()
+        || _appliedViewWidth != config.ViewWidth()
         || _appliedHiresCoordinates != config.HiresCoordinates()
     ) {
         // Only push settings to melonDS when they've actually changed.
@@ -845,6 +849,7 @@ void MelonDsDs::OpenGLRenderState::InitFrameState(melonDS::NDS& nds, const CoreC
         ApplyRendererSettings(nds, config);
         _appliedScaleFactor = config.ScaleFactor();
         _appliedBetterPolygons = config.BetterPolygonSplitting();
+        _appliedViewWidth = config.ViewWidth();
         _appliedHiresCoordinates = config.HiresCoordinates();
     }
 
@@ -975,5 +980,15 @@ void MelonDsDs::OpenGLRenderState::InitVertices(const ScreenLayoutData& screenLa
                 // (Won't be rendered if hybridSideScreenDisplay == HybridSideScreenDisplay::One)
             }
             break;
+    }
+
+    if (screenLayout.ViewWidth() != NDS_SCREEN_WIDTH) {
+        // melonDS's output is wider than the DS's screens (the 3D on both sides of the upper one):
+        // a screen that isn't drawn wide gets the middle of it, the DS's own 256 pixels.
+        const float share = float(NDS_SCREEN_WIDTH) / float(screenLayout.ViewWidth());
+        for (auto& vertex : screen_vertices) {
+            if (vertex.texcoord.z == TOP_SCREEN_LAYER && screenLayout.WideTopScreen()) continue;
+            vertex.texcoord.x = (vertex.texcoord.x - 0.5f) * share + 0.5f;
+        }
     }
 }

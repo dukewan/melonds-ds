@@ -139,6 +139,7 @@ namespace MelonDsDs {
         // so we track the ones we last gave it to know when they've changed.
         unsigned _appliedScaleFactor = 0;
         bool _appliedBetterPolygons = false;
+        int _appliedViewWidth = 0;
         bool _appliedHiresCoordinates = false;
         GLuint _screenProgram = 0;
         std::array<Vertex, 18> screen_vertices {};
