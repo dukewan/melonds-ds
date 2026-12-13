@@ -711,7 +711,13 @@ static unique_ptr<melonDS::NDSCart::CartCommon> MelonDsDs::LoadNdsCart(const Cor
     std::unique_ptr<melonDS::NDSCart::CartCommon> cart;
     {
         ZoneScopedN("NDSCart::ParseROM");
-        cart = melonDS::NDSCart::ParseROM(reinterpret_cast<const uint8_t*>(rom.data()), rom.size(), nullptr, std::move(sdargs));
+        if (ndsInfo.IsPersistent()) {
+            cart = melonDS::NDSCart::ParseROMFile(std::string(ndsInfo.GetPath()).c_str(), rom.size(), nullptr, std::move(sdargs));
+            retro::info("NDS ROM {}", cart ? "mapped from its file" : "couldn't be mapped, copied");
+        }
+        if (!cart) {
+            cart = melonDS::NDSCart::ParseROM(reinterpret_cast<const uint8_t*>(rom.data()), rom.size(), nullptr, std::move(sdargs));
+        }
     }
 
     if (!cart) {

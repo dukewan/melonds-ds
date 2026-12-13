@@ -34,11 +34,15 @@ namespace retro {
 
         std::string_view GetPath() const noexcept { return _path; }
         std::span<const std::byte> GetData() const noexcept {
-            return std::span(_data.get(), _size);
+            return std::span(_kept ? _kept : _data.get(), _size);
         }
+        /// 游典: whether the data is the frontend's own, its file as it is and kept until the game is unloaded
+        /// (retro_game_info_ext::persistent_data) — not copied, and the cart may map the file itself.
+        bool IsPersistent() const noexcept { return _kept != nullptr; }
         std::string_view GetMeta() const noexcept { return _meta; }
     private:
         std::string _path;
+        const std::byte* _kept = nullptr;
         std::unique_ptr<std::byte[]> _data;
         size_t _size;
         std::string _meta;
