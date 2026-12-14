@@ -29,6 +29,8 @@ cmake --build build-gles
 游典's builds are made against dukewan/melonDS youdian-gles at the commit below (the App names a build by this
 repository's commit, so a melonDS change gets a line here):
 
+- melonDS 636693f2 (2026-12-13): the save type of ROMs whose game code isn't in melonDS's list (Pokémon Black /
+  White hacks and translations with a code of their own couldn't save: 8 KB given for their 512 KB).
 - melonDS 74b07dba (2026-12-06): GL 3D on Android without seams, swirled textures or lines at quads' edges; with
   22fcaa16 (capture flags zeroed: a hang in retro_load_game).
 - melonDS c05752b8 (2026-12-06): a frame the frontend won't show (video off) isn't drawn by the software renderer,
