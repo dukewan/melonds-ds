@@ -697,9 +697,10 @@ static unique_ptr<melonDS::NDSCart::CartCommon> MelonDsDs::LoadNdsCart(const Cor
         throw invalid_rom_exception("ROM isn't valid, did you select the right file?");
     }
 
+    // 游典: no logo-CRC check. melonDS itself doesn't make one, and patched games (translations, hacks) with
+    // another value there play on it (a member's 逆转裁判4 / 极限脱出 / 火焰纹章 were refused here, 1220-P4PPR).
     if (header.NintendoLogoCRC16 != 0xCF56 && !header.IsHomebrew()) {
-        retro::error("Expected logo CRC16 of 0xCF56, got 0x{:04x}", header.NintendoLogoCRC16);
-        throw invalid_rom_exception("ROM isn't valid, did you select the right file?");
+        retro::warn("Logo CRC16 is 0x{:04x}, not 0xCF56: loading anyway", header.NintendoLogoCRC16);
     }
 
     melonDS::NDSCart::NDSCartArgs sdargs = {
