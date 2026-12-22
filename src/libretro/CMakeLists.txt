@@ -234,6 +234,9 @@ if (HAVE_OPENGL)
     # is loaded at runtime through the frontend's get_proc_address.
     # See PlatformOGLPrivate.h for details.
     target_include_directories(melondsds_libretro SYSTEM PUBLIC "${OPENGL_INCLUDE_DIR}")
+    # 游典 (the computer's App): the classic OpenGL mode runs the hybrid renderer too, as the handhelds' —
+    # melonDS's GLRenderer has no wide upper screen (melonds_wide_view): the lower screen came out widened.
+    target_compile_definitions(melondsds_libretro PRIVATE MELONDSDS_HYBRID_GL)
 elseif (HAVE_OPENGLES1)
     target_link_libraries(melondsds_libretro PUBLIC OpenGLES::OpenGLESv1)
     target_include_directories(melondsds_libretro SYSTEM PUBLIC "${OpenGLES_V1_INCLUDE_DIR}")
